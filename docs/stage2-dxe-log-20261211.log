@@ -1,0 +1,180 @@
+00:06:24.577 : [DXE  ] [LOAD] HOBLIST address in DXE = 0xC6B6B018
+00:06:24.589 : [DXE  ] [LOAD] Memory Allocation 0x00000000 0x80000000 - 0x809FFFFF
+00:06:24.601 : [DXE  ] [LOAD] Memory Allocation 0x00000000 0x81A00000 - 0x81A3FFFF
+00:06:24.613 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xA7000000 - 0xA70FFFFF
+00:06:24.624 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xA7100000 - 0xA73FFFFF
+00:06:24.636 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xA7400000 - 0xA75FFFFF
+00:06:24.648 : [DXE  ] [LOAD] Memory Allocation 0x00000006 0xA7601000 - 0xA7601FFF
+00:06:24.660 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xA7602000 - 0xA7604FFF
+00:06:24.672 : [DXE  ] [LOAD] Memory Allocation 0x00000006 0xA7605000 - 0xA760CFFF
+00:06:24.684 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xA760D000 - 0xA764CFFF
+00:06:24.695 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xA764D000 - 0xA76D8FFF
+00:06:24.707 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xA76D9000 - 0xA7AD8FFF
+00:06:24.719 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xA7AD9000 - 0xA7ED8FFF
+00:06:24.731 : [DXE  ] [LOAD] Memory Allocation 0x00000000 0xA8000000 - 0xB7FFFFFF
+00:06:24.743 : [DXE  ] [LOAD] Memory Allocation 0x00000007 0xBAB00000 - 0xC7CBFFFF
+00:06:24.754 : [DXE  ] [LOAD] Memory Allocation 0x00000000 0xD8140000 - 0xD82FFFFF
+00:06:24.766 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CBF000 - 0xC7CBFFFF
+00:06:24.778 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CBE000 - 0xC7CBEFFF
+00:06:24.790 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CBD000 - 0xC7CBDFFF
+00:06:24.802 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CBC000 - 0xC7CBCFFF
+00:06:24.814 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CBB000 - 0xC7CBBFFF
+00:06:24.825 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CBA000 - 0xC7CBAFFF
+00:06:24.837 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CB9000 - 0xC7CB9FFF
+00:06:24.849 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CB8000 - 0xC7CB8FFF
+00:06:24.861 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CB7000 - 0xC7CB7FFF
+00:06:24.873 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CB6000 - 0xC7CB6FFF
+00:06:24.884 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CB5000 - 0xC7CB5FFF
+00:06:24.896 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CB4000 - 0xC7CB4FFF
+00:06:24.908 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CB3000 - 0xC7CB3FFF
+00:06:24.920 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CB2000 - 0xC7CB2FFF
+00:06:24.932 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CB1000 - 0xC7CB1FFF
+00:06:24.944 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CB0000 - 0xC7CB0FFF
+00:06:24.955 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CAF000 - 0xC7CAFFFF
+00:06:24.967 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CAE000 - 0xC7CAEFFF
+00:06:24.979 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CAD000 - 0xC7CADFFF
+00:06:24.991 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CAC000 - 0xC7CACFFF
+00:06:25.003 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CAB000 - 0xC7CABFFF
+00:06:25.014 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CAA000 - 0xC7CAAFFF
+00:06:25.026 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CA9000 - 0xC7CA9FFF
+00:06:25.038 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CA8000 - 0xC7CA8FFF
+00:06:25.050 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CA7000 - 0xC7CA7FFF
+00:06:25.062 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CA6000 - 0xC7CA6FFF
+00:06:25.074 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CA5000 - 0xC7CA5FFF
+00:06:25.085 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7CA4000 - 0xC7CA4FFF
+00:06:25.097 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xA760D000 - 0xA764CFFF
+00:06:25.110 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC7C94000 - 0xC7CA3FFF
+00:06:25.123 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC74FC000 - 0xC7C93FFF
+00:06:25.136 : [DXE  ] [LOAD] Memory Allocation 0x00000004 0xC6D65000 - 0xC74FBFFF
+00:06:25.149 : [DXE  ] [LOAD] Memory Allocation 0x00000003 0xC6D34000 - 0xC6D64FFF
+00:06:25.161 : [DXE  ] [LOAD] Memory Allocation 0x00000003 0xC6D34000 - 0xC6D64FFF
+00:06:25.174 : [DXE  ] [LOAD] FV Hob            0xA7100000 - 0xA73FFFFF
+00:06:25.187 : [DXE  ] [LOAD] FV Hob            0xC6D65000 - 0xC74FAFFF
+00:06:25.200 : [DXE  ] [LOAD] FV2 Hob           0xC6D65000 - 0xC74FAFFF
+00:06:25.213 : [DXE  ] [LOAD]                   00000000-0000-0000-0000-000000000000 - 9E21FD93-9C72-4C15-8C4B-E77F1DB2D792
+00:06:25.226 : [DXE  ] [LOAD] FV3 Hob           0xC6D65000 - 0xC74FAFFF - 0x0 - 0x1
+00:06:25.238 : [DXE  ] [LOAD]                   00000000-0000-0000-0000-000000000000 - 9E21FD93-9C72-4C15-8C4B-E77F1DB2D792
+00:06:25.263 : [DXE  ] [LOAD] Loading driver at 0x000C6175000 EntryPoint=0x000C6176050 PcdDxe.efi
+00:06:25.277 : [DXE  ] [LOAD] Loading driver at 0x000C6BF6000 EntryPoint=0x000C6BF7000 EnvDxe.efi
+00:06:25.303 : [DXE  ] [LOAD] Loading driver at 0x000C6B90000 EntryPoint=0x000C6BA0104 ReportStatusCodeRouterRuntimeDxe.efi
+00:06:25.328 : [DXE  ] [LOAD] Loading driver at 0x000C6110000 EntryPoint=0x000C6120104 StatusCodeHandlerRuntimeDxe.efi
+00:06:25.343 : [DXE  ] [LOAD] Loading driver at 0x000C60A0000 EntryPoint=0x000C60B0104 RuntimeDxe.efi
+00:06:25.358 : [DXE  ] [LOAD] Loading driver at 0x000C6082000 EntryPoint=0x000C60831AC ArmCpuDxe.efi
+00:06:25.386 : [DXE  ] [LOAD] Loading driver at 0x000C6095000 EntryPoint=0x000C6096050 ArmGicDxe.efi
+00:06:25.405 : [DXE  ] [LOAD] Loading driver at 0x000C607B000 EntryPoint=0x000C607C050 MetronomeDxe.efi
+00:06:25.420 : [DXE  ] [LOAD] Loading driver at 0x000C6070000 EntryPoint=0x000C6071050 ArmTimerDxe.efi
+00:06:25.435 : [DXE  ] [LOAD] Loading driver at 0x000C605D000 EntryPoint=0x000C605E000 SmemDxe.efi
+00:06:25.450 : [DXE  ] [LOAD] Loading driver at 0x000C5F92000 EntryPoint=0x000C5F93000 DALSys.efi
+00:06:25.465 : [DXE  ] [LOAD] Loading driver at 0x000C6055000 EntryPoint=0x000C6056000 HWIODxeDriver.efi
+00:06:25.480 : [DXE  ] [LOAD] Loading driver at 0x000C603E000 EntryPoint=0x000C603F000 ChipInfo.efi
+00:06:25.505 : [DXE  ] [LOAD] Loading driver at 0x000C604D000 EntryPoint=0x000C604E000 PlatformInfoDxeDriver.efi
+00:06:25.520 : [DXE  ] [LOAD] Loading driver at 0x000C6027000 EntryPoint=0x000C6028000 ProjectInfoDxe.efi
+00:06:25.535 : [DXE  ] [LOAD] Loading driver at 0x000C5F6E000 EntryPoint=0x000C5F6F000 HALIOMMU.efi
+00:06:25.593 : [DXE  ] [LOAD] Loading driver at 0x000C6000000 EntryPoint=0x000C6001000 ULogDxe.efi
+00:06:25.608 : [DXE  ] [LOAD] Loading driver at 0x000C601C000 EntryPoint=0x000C601D000 IPCCDxe.efi
+00:06:25.623 : [DXE  ] [LOAD] Loading driver at 0x000C6036000 EntryPoint=0x000C6037000 CmdDbDxe.efi
+00:06:25.638 : [DXE  ] [LOAD] Loading driver at 0x000C6014000 EntryPoint=0x000C6015000 PwrUtilsDxe.efi
+00:06:25.654 : [DXE  ] [LOAD] Loading driver at 0x000C5F47000 EntryPoint=0x000C5F48000 NpaDxe.efi
+00:06:25.669 : [DXE  ] [LOAD] Loading driver at 0x000C5F37000 EntryPoint=0x000C5F38000 RpmhDxe.efi
+00:06:25.684 : [DXE  ] [LOAD] Loading driver at 0x000C5F2A000 EntryPoint=0x000C5F2B000 VcsDxe.efi
+00:06:25.700 : [DXE  ] [LOAD] Loading driver at 0x000C5EC5000 EntryPoint=0x000C5EC6000 ClockDxe.efi
+00:06:25.720 : [DXE  ] [LOAD] Loading driver at 0x000C5F0F000 EntryPoint=0x000C5F10000 ICBDxe.efi
+00:06:25.737 : [DXE  ] [LOAD] Loading driver at 0x000C5F1C000 EntryPoint=0x000C5F1D000 ShmBridgeDxeLA.efi
+00:06:25.752 : [DXE  ] [LOAD] Loading driver at 0x000C5EB8000 EntryPoint=0x000C5EB9000 ScmDxeCompat.efi
+00:06:25.779 : [DXE  ] [LOAD] Loading driver at 0x000C5E9F000 EntryPoint=0x000C5EA0000 DALTLMM.efi
+00:06:25.794 : [DXE  ] [LOAD] Loading driver at 0x000C5E94000 EntryPoint=0x000C5E95000 I2C.efi
+00:06:25.809 : [DXE  ] [LOAD] Loading driver at 0x000C5E88000 EntryPoint=0x000C5E89000 SPMI.efi
+00:06:25.840 : [DXE  ] [LOAD] Loading driver at 0x000C5E20000 EntryPoint=0x000C5E30104 ResetSystemRuntimeDxe.efi
+00:06:25.855 : [DXE  ] [LOAD] Loading driver at 0x000C5EAE000 EntryPoint=0x000C5EAF050 DiskIoDxe.efi
+00:06:25.870 : [DXE  ] [LOAD] Loading driver at 0x000C5E05000 EntryPoint=0x000C5E06050 PartitionDxe.efi
+00:06:25.884 : [DXE  ] [LOAD] Loading driver at 0x000C5E11000 EntryPoint=0x000C5E12050 EnglishDxe.efi
+00:06:25.900 : [DXE  ] [LOAD] Loading driver at 0x000C5DC8000 EntryPoint=0x000C5DC9000 SdccDxe.efi
+00:06:25.915 : [DXE  ] [LOAD] Loading driver at 0x000C5D85000 EntryPoint=0x000C5D86000 UFSDxe.efi
+00:06:25.987 : [DXE  ] [LOAD] Loading driver at 0x000C3B1D000 EntryPoint=0x000C3B1E1DC Fat.efi
+00:06:26.003 : [DXE  ] [LOAD] Loading driver at 0x000C3AA8000 EntryPoint=0x000C3AA9000 PmicDxe.efi
+00:06:26.079 : [DXE  ] [LOAD] Loading driver at 0x000C3AF3000 EntryPoint=0x000C3AF4000 TzDxeLA.efi
+00:06:26.096 : [DXE  ] [LOAD] Loading driver at 0x000C39C0000 EntryPoint=0x000C39D0104 VariableRuntimeDxe.efi
+00:06:26.111 : [DXE  ] [LOAD] Loading driver at 0x000C39AA000 EntryPoint=0x000C39AB000 DDRInfoDxe.efi
+00:06:26.127 : [DXE  ] [LOAD] Loading driver at 0x000C39A2000 EntryPoint=0x000C39A3000 FeatureEnablerDxe.efi
+00:06:26.432 : [DXE  ] [LOAD] Loading driver at 0x000C38C3000 EntryPoint=0x000C38C4000 DisplayDxe.efi
+00:06:26.781 : [DXE  ] [LOAD] Loading driver at 0x000C3938000 EntryPoint=0x000C3939000 PILProxyDxe.efi
+00:06:26.796 : [DXE  ] [LOAD] Loading driver at 0x000C3884000 EntryPoint=0x000C3885000 PILDxe.efi
+00:06:26.983 : [DXE  ] [LOAD] Loading driver at 0x000C38A3000 EntryPoint=0x000C38A4000 SPSSDxe.efi
+00:06:27.011 : [DXE  ] [INIT] Installed Fat filesystem on C5DB6918
+00:06:27.062 : [DXE  ] [ERR ] Error: Image at 000C38A3000 start failed: Load Error
+00:06:27.079 : [DXE  ] [LOAD] Loading driver at 0x000C38A6000 EntryPoint=0x000C38A7050 WatchdogTimer.efi
+00:06:27.094 : [DXE  ] [LOAD] Loading driver at 0x000C33C4000 EntryPoint=0x000C33C5050 SecurityStubDxe.efi
+00:06:27.119 : [DXE  ] [LOAD] Loading driver at 0x000C3370000 EntryPoint=0x000C3380104 EmbeddedMonotonicCounter.efi
+00:06:27.134 : [DXE  ] [LOAD] Loading driver at 0x000C3310000 EntryPoint=0x000C3320104 RealTimeClock.efi
+00:06:27.146 : [RTDXE] [WARN] InitializeRealTimeClock: using default timezone/daylight settings
+00:06:27.161 : [DXE  ] [LOAD] Loading driver at 0x000C32FD000 EntryPoint=0x000C32FE050 PrintDxe.efi
+00:06:27.176 : [DXE  ] [LOAD] Loading driver at 0x000C32DE000 EntryPoint=0x000C32DF050 DevicePathDxe.efi
+00:06:27.192 : [DXE  ] [LOAD] Loading driver at 0x000C3280000 EntryPoint=0x000C3290104 CapsuleRuntimeDxe.efi
+00:06:27.207 : [DXE  ] [LOAD] Loading driver at 0x000C3241000 EntryPoint=0x000C3242050 HiiDatabase.efi
+00:06:27.222 : [DXE  ] [LOAD] Loading driver at 0x000C3181000 EntryPoint=0x000C3182050 BdsDxe.efi
+00:06:27.238 : [DXE  ] [LOAD] Loading driver at 0x000C3271000 EntryPoint=0x000C3272000 SPI.efi
+00:06:27.253 : [DXE  ] [LOAD] Loading driver at 0x000C3266000 EntryPoint=0x000C3267000 PmicGlinkDxe.efi
+00:06:27.268 : [DXE  ] [LOAD] Loading driver at 0x000C3237000 EntryPoint=0x000C3238000 UsbPwrCtrlDxe.efi
+00:06:27.283 : [DXE  ] [LOAD] Loading driver at 0x000C322F000 EntryPoint=0x000C3230000 ChargerExDxe.efi
+00:06:27.299 : [DXE  ] [LOAD] Loading driver at 0x000C31FE000 EntryPoint=0x000C31FF000 UsbfnDwc3Dxe.efi
+00:06:27.314 : [DXE  ] [LOAD] Loading driver at 0x000C3225000 EntryPoint=0x000C3226000 XhciPciEmulation.efi
+00:06:27.329 : [DXE  ] [LOAD] Loading driver at 0x000C316B000 EntryPoint=0x000C316C000 XhciDxe.efi
+00:06:27.344 : [DXE  ] [LOAD] Loading driver at 0x000C3216000 EntryPoint=0x000C3217050 UsbBusDxe.efi
+00:06:27.359 : [DXE  ] [LOAD] Loading driver at 0x000C31F3000 EntryPoint=0x000C31F4050 UsbKbDxe.efi
+00:06:27.375 : [DXE  ] [LOAD] Loading driver at 0x000C31E8000 EntryPoint=0x000C31E9050 UsbMassStorageDxe.efi
+00:06:27.390 : [DXE  ] [LOAD] Loading driver at 0x000C3148000 EntryPoint=0x000C3149000 UsbMsdDxe.efi
+00:06:27.405 : [DXE  ] [LOAD] Loading driver at 0x000C315F000 EntryPoint=0x000C3160000 UsbDeviceDxe.efi
+00:06:27.421 : [DXE  ] [LOAD] Loading driver at 0x000C311D000 EntryPoint=0x000C311E000 UsbConfigDxe.efi
+00:06:27.550 : [DXE  ] [LOAD] Loading driver at 0x000C313E000 EntryPoint=0x000C313F000 ButtonsDxe.efi
+00:06:27.580 : [DXE  ] [LOAD] Loading driver at 0x000C3136000 EntryPoint=0x000C3137000 TsensDxe.efi
+00:06:27.598 : [DXE  ] [LOAD] Loading driver at 0x000C30F8000 EntryPoint=0x000C30F9000 LimitsDxe.efi
+00:06:27.614 : [DXE  ] [LOAD] Loading driver at 0x000C30E8000 EntryPoint=0x000C30E9000 CPRDxe.efi
+00:06:27.637 : [DXE  ] [LOAD] Loading driver at 0x000C30BF000 EntryPoint=0x000C30C0000 GpiDxe.efi
+00:06:27.691 : [DXE  ] [LOAD] Loading driver at 0x000C3048000 EntryPoint=0x000C3049000 UCDxe.efi
+00:06:27.709 : [DXE  ] [LOAD] Loading driver at 0x000C30DE000 EntryPoint=0x000C30DF000 RngDxe.efi
+00:06:27.734 : [DXE  ] [LOAD] Loading driver at 0x000C310F000 EntryPoint=0x000C3110050 SimpleTextInOutSerial.efi
+00:06:27.749 : [DXE  ] [LOAD] Loading driver at 0x000C30D5000 EntryPoint=0x000C30D6050 ConPlatformDxe.efi
+00:06:27.765 : [DXE  ] [LOAD] Loading driver at 0x000C308B000 EntryPoint=0x000C308C050 ConSplitterDxe.efi
+00:06:27.781 : [DXE  ] [LOAD] Loading driver at 0x000C3081000 EntryPoint=0x000C3082050 GraphicsConsoleDxe.efi
+00:06:27.796 : [DXE  ] [LOAD] Loading driver at 0x000C303F000 EntryPoint=0x000C3040000 RscDxe.efi
+00:06:27.809 : [DXE  ] [ERR ] Error: Image at 000C303F000 start failed: No mapping
+00:06:27.827 : [DXE  ] [LOAD] Loading driver at 0x000C3097000 EntryPoint=0x000C3098000 UsbInitDxe.efi
+00:06:27.842 : [DXE  ] [LOAD] Loading driver at 0x000C3073000 EntryPoint=0x000C3074050 RamManagerDxe.efi
+00:06:27.854 : [DXE  ] [WARN] Successfully Mapped RAM Range: 0x811D0000 - 0x81A00000
+00:06:27.866 : [DXE  ] [WARN] Successfully Mapped RAM Range: 0x81A40000 - 0x81C00000
+00:06:27.878 : [DXE  ] [WARN] Successfully Mapped RAM Range: 0x81CF4000 - 0x81D00000
+00:06:27.890 : [DXE  ] [WARN] Successfully Mapped RAM Range: 0x81F20000 - 0x82700000
+00:06:27.902 : [DXE  ] [WARN] Successfully Mapped RAM Range: 0x82800000 - 0x8A800000
+00:06:27.914 : [DXE  ] [WARN] Successfully Mapped RAM Range: 0xA5580000 - 0xA7000000
+00:06:27.926 : [DXE  ] [WARN] Successfully Mapped RAM Range: 0xA7600000 - 0xA7601000
+00:06:27.938 : [DXE  ] [WARN] Successfully Mapped RAM Range: 0xA7ED9000 - 0xA8000000
+00:06:27.950 : [DXE  ] [WARN] Successfully Mapped RAM Range: 0xC7CC0000 - 0xD8000000
+00:06:27.962 : [DXE  ] [WARN] Successfully Mapped RAM Range: 0xE7CB0000 - 0x100000000
+00:06:27.974 : [DXE  ] [WARN] Successfully Mapped RAM Range: 0x880000000 - 0x8B9D00000
+00:06:27.986 : [DXE  ] [WARN] Successfully Mapped RAM Range: 0x8B9F00000 - 0x8BBD00000
+00:06:27.998 : [DXE  ] [WARN] Successfully Mapped RAM Range: 0x8C0000000 - 0x980000000
+00:06:28.010 : [DXE  ] [WARN] Successfully Mapped RAM Range: 0x980000000 - 0xB00000000
+00:06:28.026 : [DXE  ] [LOAD] Loading driver at 0x000C3038000 EntryPoint=0x000C3039050 SmbiosDxe.efi
+00:06:28.041 : [DXE  ] [LOAD] Loading driver at 0x000C302F000 EntryPoint=0x000C3030050 SmBiosTableDxe.efi
+00:06:28.057 : [DXE  ] [LOAD] Loading driver at 0x000C3028000 EntryPoint=0x000C3029050 UniXNUDxe.efi
+00:06:28.072 : [DXE  ] [LOAD] Loading driver at 0x000C3005000 EntryPoint=0x000C3006050 UniXNURamDiskDxe.efi
+00:06:28.083 : [DXE  ] [ERR ] UNIXNURAMDISK: device tree at 0xB5E02000, 938804 bytes
+00:06:28.095 : [DXE  ] [WARN] UNIXNURAMDISK: initrd 0xB6003000-0xB7FFE540 rounded to 0x1FFB600 bytes
+00:06:28.107 : [DXE  ] [ERR ] UNIXNURAMDISK: initrd block device 0xB6003000 size 0x1FFB540 Success
+00:06:28.123 : [DXE  ] [LOAD] Loading driver at 0x000C2FE1000 EntryPoint=0x000C2FE2050 DarwinBoot.efi
+00:06:28.138 : [DXE  ] [LOAD] Loading driver at 0x000C2FD5000 EntryPoint=0x000C2FD6050 AdvancedLogDxe.efi
+00:06:28.150 : [DXE  ] [ERR ] Advanced Logger Info = C676B000, Min = C676B058, Max = C6B6B000
+00:06:28.166 : [DXE  ] [LOAD] Loading driver at 0x000C2FCD000 EntryPoint=0x000C2FCE050 IortDtDxe.efi
+00:06:28.178 : [DXE  ] [WARN] Successfully Enabled UFS Cache Coherency
+00:06:28.193 : [DXE  ] [LOAD] Loading driver at 0x000C2FF3000 EntryPoint=0x000C2FF4050 DtPlatformDxe.efi
+00:06:28.205 : [DXE  ] [WARN] DtPlatformDxeEntryPoint: no DT/ACPI preference found, defaulting to DT
+00:06:28.231 : [DXE  ] [LOAD] Loading driver at 0x000C2F63000 EntryPoint=0x000C2F64050 BootGraphicsResourceTableDxe.efi
+00:06:28.246 : [DXE  ] [LOAD] Loading driver at 0x000C2F2D000 EntryPoint=0x000C2F2E050 SetupBrowser.efi
+00:06:31.485 : [RTDXE] [ERR ] SecurityLock::LockType: SOFTWARE_LOCK, Module: CBD2E4D5-7068-4FF5-B462-9822B4AD8D60, Function: LockVariablePolicy, Output: VariablePolicy Lock
+00:06:31.509 : [DXE  ] [LOAD] [Bds]Booting UniXNU
+00:06:31.526 : [DXE  ] [LOAD] Loading driver at 0x000C2E34000 EntryPoint=0x000C2E35050 UniXNU.efi
+00:06:31.548 : [DXE  ] [INIT] Installed Fat filesystem on C5DF8618
+00:06:31.585 : [DXE  ] [INIT] Installed Fat filesystem on C5DB5D18
+00:06:31.605 : [DXE  ] [INIT] Installed Fat filesystem on C5DAE798
+00:06:31.624 : [DXE  ] [INIT] Installed Fat filesystem on C5DA8798
+00:06:31.638 : [DXE  ] [INIT] Installed Fat filesystem on C5DA8498

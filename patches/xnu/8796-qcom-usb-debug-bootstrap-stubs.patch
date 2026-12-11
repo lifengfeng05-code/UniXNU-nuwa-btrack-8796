@@ -1,0 +1,28 @@
+--- a/bsd/kern/bsd_init.c
++++ b/bsd/kern/bsd_init.c
+@@ -1635,3 +1635,25 @@
+ 	return 0;
+ }
+ #endif
++
++/*
++ * nuwa: the bootstrap pass links bsd_init.o before build/qcom-usb-debug/libQcomXnuUsbDebug.a
++ * exists, and build-xnu-4k-baseline.sh force-loads that archive only when BOOTSTRAP=0.
++ * These weak stubs keep the bootstrap link resolvable; the full pass force-loads the
++ * archive, whose strong definitions take precedence.
++ */
++struct qcom_usb_debug_status;
++
++__attribute__((weak)) int qcom_usb_debug_init(void) { return 0; }
++__attribute__((weak)) void qcom_usb_debug_putc(char c) { (void)c; }
++__attribute__((weak)) size_t qcom_usb_debug_write(const void *bytes, size_t count) { (void)bytes; (void)count; return 0; }
++__attribute__((weak)) void qcom_usb_debug_poll(void) { }
++__attribute__((weak)) int qcom_usb_debug_control_start(void) { return 0; }
++__attribute__((weak)) int qcom_usb_debug_control_take_reboot(void) { return 0; }
++__attribute__((weak)) int qcom_usb_debug_control_arm_reboot(void) { return 0; }
++__attribute__((weak)) void qcom_usb_debug_control_reboot_failed(int result) { (void)result; }
++__attribute__((weak)) int qcom_usb_debug_wait_drained(unsigned int timeout_ms) { (void)timeout_ms; return 0; }
++__attribute__((weak)) void qcom_usb_debug_panic_prepare(void) { }
++__attribute__((weak)) void qcom_usb_debug_panic_drain(void) { }
++__attribute__((weak)) int qcom_usb_debug_stop(void) { return 0; }
++__attribute__((weak)) void qcom_usb_debug_get_status(struct qcom_usb_debug_status *status) { (void)status; }

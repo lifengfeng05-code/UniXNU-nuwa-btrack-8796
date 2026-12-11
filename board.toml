@@ -33,6 +33,9 @@ archives = [
   # Native archive only. The r35 display candidate uses the device's scoped
   # prelink entry, not the stock stage-5 roots below.
   "build-nuwa-display-native.py --device-archive",
+  # USB CDC-ACM kernel log channel (package/qcomusb, Sm8550 profile): builds
+  # libQcomXnuUsbDebug.a from the tree's own compile record and wires the force_load.
+  "build-qcomusb-nuwa.py",
 ]
 
 # The OS profile ships os_volume_uuid = "REQUIRED_ROOT_VOLUME_UUID" (a placeholder) which stops the kernel bootstrap pass.
@@ -130,7 +133,7 @@ loader = "firmware"
 title = "UniXNU"
 # R-012 批准 A（2026-10-24）：实机 FDT /memory 9 条 reg 合并后最大连续段跨度 0x240000000（base 0x8c0000000，9216 MiB）。
 dram_size = "0x240000000"
-kernel_args = ["-v", "serial=3", "sheng-platform-stage=5"]
+kernel_args = ["-v", "serial=3", "sheng-platform-stage=5", "qcom-usb-debug=1"]
 # Boot-menu Tools entry (id = "tools", action = "tools") for reading the firmware's exported log.
 tools = true
 # Patch a COPY with --panic-screen --no-reset: retain entry/MMU bars, no stage 3/4 reset.

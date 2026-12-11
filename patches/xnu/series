@@ -83,3 +83,10 @@ arch:../../../patches/xnu/source-pthread-bootstrap.patch
 #   empty weak definitions of native_legacy_display_probe / native_legacy_display_late_probe next to the probe
 #   call sites; the full pass force-loads the archive and its strong definitions win.
 8796-legacy-display-bootstrap-stubs.patch
+# nuwa only: USB CDC-ACM kernel log channel (QcomXnuUsbDebug, Sm8550 profile). The two patches are the
+# module's darwin22 set pinned to XNU 1b191cb5; only the #include line is rewritten to a path relative to
+# the includer (xnu-work/<dir>/<file> -> ../../../../kits/nuwa/qcomusb/include) so no -I is needed and the
+# same tree layout works locally and in CI.
+8796-qcom-usb-debug-console.patch
+8796-qcom-usb-debug-worker.patch
+8796-qcom-usb-debug-bootstrap-stubs.patch

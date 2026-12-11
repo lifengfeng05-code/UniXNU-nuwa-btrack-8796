@@ -5,8 +5,10 @@ name: package
 # The platform seed comes from the repository secret UNIXNU_UNIQUE_CHIP_ID and is baked
 # into the images, so a run's output belongs to one device alone: download the logs, then
 # delete the run. Run it in a fork of the device repository.
-# Only the packaging logs are published (governance section 7): boot.img, payload.img and
-# kernel.macho embed Apple components and stay on the runner's local out/. Logs are redacted
+# Artifacts: the packaging logs always, and (by the repository owner's decision, overriding the
+# earlier governance section 7 default) the built kernel/payload/boot images so a CI run can be
+# downloaded and flashed locally. Image artifacts carry the platform seed and Apple-derived
+# components, so they are private to the repository and expire after one day. Logs are redacted
 # before upload, because the seed's masking only covers the console, not artifact contents.
 
 on:
@@ -173,6 +175,18 @@ jobs:
               open(path, 'w', encoding='utf-8').write(text)
           print(f'redacted {len(paths)} log files')
           PY
+      - name: images
+        uses: actions/upload-artifact@v4
+        with:
+          name: images-${{ inputs.os }}
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            UniXNU/out/nuwa/*/*/boot/boot.img
+            UniXNU/out/nuwa/*/*/boot/boot.json
+            UniXNU/out/nuwa/*/*/payload/payload.img
+            UniXNU/out/nuwa/*/*/payload/payload.json
+            UniXNU/out/nuwa/*/*/kernel/kernel.macho
       - name: logs
         uses: actions/upload-artifact@v4
         with:

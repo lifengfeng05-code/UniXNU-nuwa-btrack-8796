@@ -15,4 +15,4 @@ CONFIG_XNU_NATIVE_AES=n
 CONFIG_XNU_SOURCE_PTHREAD=n
 # nuwa has no owned persistent panic RAM. Select the device-only writable fallback.
 # XNU_EXTRA_CFLAGS replaces (not appends to) the build script defaults; retain them.
-CONFIG_XNU_EXTRA_CFLAGS="-Wno-reserved-identifier -Wno-pre-c11-compat -Wno-missing-designated-field-initializers -Wno-suggest-override -Wno-unnecessary-virtual-specifier -Wno-suggest-destructor-override -Wno-ms-bitfield-padding -DXNU_NUWA_PANIC_FALLBACK=1"
+CONFIG_XNU_EXTRA_CFLAGS="-Wno-reserved-identifier -Wno-pre-c11-compat -Wno-missing-designated-field-initializers -Wno-suggest-override -Wno-unnecessary-virtual-specifier -Wno-suggest-destructor-override -Wno-ms-bitfield-padding -DXNU_NUWA_PANIC_FALLBACK=1 -DXNU_QCOM_USB_DEBUG=1"
