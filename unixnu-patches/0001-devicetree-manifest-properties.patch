@@ -1,0 +1,26 @@
+diff --git a/scripts/unixnu/devicetree.py b/scripts/unixnu/devicetree.py
+index 398af9b..21bf04d 100644
+--- a/scripts/unixnu/devicetree.py
++++ b/scripts/unixnu/devicetree.py
+@@ -369,12 +369,19 @@ def generate(dtb, config, *, unique_chip_id=None, data=False, trust=False, addon
+     for child, value in chosen_table.items():
+         if child not in PROPERTY_TYPES and not isinstance(value, dict):
+             raise Error(f'ADT node chosen: {child} is neither a property type nor a child node')
+-    chosen_children = [platform_node(child, value) for child, value in chosen_table.items() if child not in PROPERTY_TYPES]
++    # A configured manifest-properties table fills the one node created below instead of adding a
++    # second node with the same name: SecureDTLookupEntry returns the first match, so a duplicate
++    # empty node would hide the properties (AppleImage4 reads /chosen/manifest-properties/BNCH).
++    manifest_table = chosen_table.get('manifest-properties')
++    chosen_children = [platform_node(child, value) for child, value in chosen_table.items()
++                       if child not in PROPERTY_TYPES and child != 'manifest-properties']
+     mappings = [('PackedRAMDisk' if options.get('packed_data_ramdisk') else 'RAMDisk', bytes(16))] if data else []
+     mappings += [('TrustCache', bytes(16))] if trust else []
+     mappings += [('GpuAddon', bytes(16))] if addon else []
+     mappings += [('RootPolicies', bytes(16))] if root_policies else []
+-    children = [node('chosen', chosen, [node('memory-map', mappings), node('manifest-properties'), *chosen_children])]
++    manifest_node = (node('manifest-properties', typed_properties(manifest_table))
++                     if isinstance(manifest_table, dict) else node('manifest-properties'))
++    children = [node('chosen', chosen, [node('memory-map', mappings), manifest_node, *chosen_children])]
+     cpus = next((entry for entry in root.children if entry.name == 'cpus'), None)
+     if cpus is None:
+         raise Error('Hardware DTS requires /cpus')
