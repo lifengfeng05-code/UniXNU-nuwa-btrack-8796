@@ -129,8 +129,14 @@ def main() -> None:
                 break
         # Replace the member: 'r' alone would append the late object next to the original and
         # every class symbol would be duplicated at link time.
-        subprocess.run([ar, 'd', str(archive), member], check=True)
-        run([ar, 'r', str(archive), str(late_obj)])
+        #
+        # Both commands run with the working directory set to where the object lives and pass a
+        # bare file name: llvm-ar on macOS stores the argument verbatim, so an absolute path
+        # becomes an archive member named "/…" and ld rejects it ("archive member '/' not a
+        # macho file"). GNU ar on Linux strips the directory, which is why this only failed on
+        # the macOS runner.
+        subprocess.run([ar, 'd', str(archive), member], cwd=late_obj.parent, check=True)
+        subprocess.run([ar, 'r', str(archive), late_obj.name], cwd=late_obj.parent, check=True)
         print(f'== storage-late: {archive_rel}:{member} -> {late_obj.name} (init {init_name})')
         inits.append((init_name, obj.stem))
 
