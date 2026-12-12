@@ -30,7 +30,9 @@ CONFIG_XNU_NATIVE_RAM_BLOCK=y
 # adapts it, which is also what the official 8796 port (nx769j) does.
 CONFIG_XNU_SOURCE_PTHREAD=y
 # mockfs is XNU's offline executable root and the last filesystem mountroot tries.
-CONFIG_XNU_SOURCE_MOCKFS=y
+# Stage 6 mounts APFS through ShengUfs/RamBlock; mockfs was the stage-5 stand-in and its
+# objects are absent from the bootstrap link of a clean build.
+# CONFIG_XNU_SOURCE_MOCKFS is not set
 # nuwa has no owned persistent panic RAM. Select the device-only writable fallback.
 # XNU_EXTRA_CFLAGS replaces (not appends to) the build script defaults; retain them.
 # The block driver subclasses resolve their inherited IOBlockStorageDevice entries to the

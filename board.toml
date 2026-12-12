@@ -41,7 +41,6 @@ archives = [
   # CONFIG_XNU_SOURCE_MOCKFS makes vfs_conf.o reference mockfs, and the build script only
   # force-loads the fixture when MOCKFS_MODE=1, which requires SOURCE_PTHREAD.
   "build-libpthread-kernel.py",
-  "build-mockfs-fixture.py",
   "component:ShengUfs",
   "component:VirtioMmioBlock",
   "component:RamBlock",

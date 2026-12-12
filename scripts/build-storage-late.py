@@ -19,6 +19,7 @@ storage-late-init.cpp (which calls both initializers in order) and force-loads i
 """
 import json
 import os
+import platform
 import shutil
 import subprocess
 import sys
@@ -84,9 +85,20 @@ def main() -> None:
         raise SystemExit('UNIXNU_DEVICE is not set to the device repository')
     tree = Path.cwd().resolve()
     late = load_late(root)
-    ar = shutil.which('llvm-ar') or shutil.which('ar')
-    if not ar:
-        raise SystemExit('llvm-ar/ar not found on PATH')
+    # The component archives are produced by build-arm-driver.py with `xcrun ar`, so on macOS the
+    # member replacement has to use the same archiver: Apple's ld rejects a member that llvm-ar
+    # appended to a cctools archive (and the reverse) with "archive member '/' not a macho file".
+    # Elsewhere the producer used the local ar, so the local ar is right there too.
+    if platform.system() == 'Darwin' and shutil.which('xcrun'):
+        ar = [shutil.which('xcrun'), 'ar']
+    else:
+        found = shutil.which('llvm-ar') or shutil.which('ar')
+        if not found:
+            raise SystemExit('no archiver found (xcrun/llvm-ar/ar)')
+        ar = [found]
+
+    def ar_run(*args, cwd=None):
+        subprocess.run(ar + [str(a) for a in args], cwd=cwd, check=True)
 
     work = tree / 'build' / 'storage-late'
     if work.exists():
@@ -97,13 +109,13 @@ def main() -> None:
 
     inits = []
     for archive_rel, member, source in TARGETS:
-        archive = tree / archive_rel
-        if not archive.is_file():
+        archive_path = tree / archive_rel
+        if not archive_path.is_file():
             print(f'== storage-late: {archive_rel} not built, skipped')
             continue
         run([ar, 'x', archive.name], cwd=scratch) if False else None
         # extract just this member
-        run([ar, 'x', str(archive), member], cwd=scratch)
+        ar_run('x', archive_path, member, cwd=scratch)
         obj = scratch / member
         if not obj.is_file():
             print(f'== storage-late: {member} not in {archive_rel}, skipped')
@@ -135,8 +147,8 @@ def main() -> None:
         # becomes an archive member named "/…" and ld rejects it ("archive member '/' not a
         # macho file"). GNU ar on Linux strips the directory, which is why this only failed on
         # the macOS runner.
-        subprocess.run([ar, 'd', str(archive), member], cwd=late_obj.parent, check=True)
-        subprocess.run([ar, 'r', str(archive), late_obj.name], cwd=late_obj.parent, check=True)
+        ar_run('d', archive_path, member, cwd=late_obj.parent)
+        ar_run('r', archive_path, late_obj.name, cwd=late_obj.parent)
         print(f'== storage-late: {archive_rel}:{member} -> {late_obj.name} (init {init_name})')
         inits.append((init_name, obj.stem))
 
@@ -200,7 +212,7 @@ def main() -> None:
     out += ['-Wno-missing-designated-field-initializers']
     subprocess.run(out, check=True, cwd=Path(data['directory']))
     archive = work / 'libStorageLateInit.a'
-    run([ar, 'rcs', str(archive), str(object_path)])
+    ar_run('rcs', archive, object_path.name, cwd=object_path.parent)
     print('== storage-late: ' + str(archive))
     print('== storage-late: link ' + wire(tree))
 

@@ -98,4 +98,3 @@ arch:../../../patches/xnu/source-pthread-bootstrap.patch
 8796-nuwa-boot-services.patch
 # nuwa: mockfs allocates through kalloc_type, which wants the struct type, not the
 # pointer typedef (mockfs_fsnode_t); upstream source predates the typed-allocation check.
-8796-mockfs-typed-allocation.patch
