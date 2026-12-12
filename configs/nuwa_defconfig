@@ -44,4 +44,6 @@ CONFIG_XNU_EXTRA_CFLAGS="-Wno-reserved-identifier -Wno-pre-c11-compat -Wno-missi
 # Only the archives both link passes can resolve go here; libStorageLateInit.a references the
 # driver initialisers, which exist only once the component archives are built, so the final
 # link adds it (build-storage-late.py wires that itself).
-CONFIG_XNU_EXTRA_LD_ARCHIVES="-Wl,-force_load,{tree}/build/io-storage-family/libStorageBindings.a -Wl,-force_load,{tree}/build/verified-root/libVerifiedRoot.a"
+# NativeRamBlock calls the UFS store entry points, so the transport archive has to be present in
+# BOTH link passes (the bootstrap link failed with undefined _native_ufs_store_* without it).
+CONFIG_XNU_EXTRA_LD_ARCHIVES="-Wl,-force_load,{tree}/build/io-storage-family/libStorageBindings.a -Wl,-force_load,{tree}/build/verified-root/libVerifiedRoot.a -Wl,-force_load,{tree}/build/sheng-ufs/libShengUfs.a"
