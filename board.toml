@@ -15,7 +15,9 @@ kit = "nuwa"
 # 仅列输入已满足的组件；存储/输入/GPU/AES 待板级输入与 ABI 审查后按规范 ID（ShengUfs…）追加。
 # 显示：GopFramebuffer 的 build = []（build_stage = embedded），选中它不产出任何归档；
 # libNativeLegacyDisplay.late.a 仍须设备侧 builder（20H392 ABI 派生 + package/NuwaLegacyDisplay.cpp）。
-include = ["ArmDTPlatform", "ArmCpu", "XnuPrelink", "DarwinBoot", "GopFramebuffer"]
+# AppleImage4 (prelinked kext) waits for an IOAESAccelerator before its nonce manager runs;
+# SoftwareAES supplies one through the official arch-profile component.
+include = ["ArmDTPlatform", "ArmCpu", "SoftwareAES", "ShengUfs", "VirtioMmioBlock", "RamBlock", "VerifiedRoot", "XnuPrelink", "DarwinBoot", "GopFramebuffer"]
 
 [kernel]
 defconfig = "nuwa_defconfig"
@@ -27,6 +29,30 @@ patch_series = ["device:patches/xnu/series"]
 archives = [
   "build-corecrypto-14.py",
   "build-corecrypto-14.py --namespace",
+  # The NativeRamBlock gate requires the AES closure flag; the component archive has to
+  # exist for the link. It is not instanced (the IOKit personality patch stays out) because
+  # package/nuwa-aes publishes the IOAESAccelerator AppleImage4 uses.
+  "component:SoftwareAES",
+  "build-software-aes-bindings.py",
+  # Services the prelinked Apple kexts wait for (ApplePMGRNub for AMFI, IOAESAccelerator
+  # for AppleImage4), published at runtime by class name (package/nuwa-aes).
+  "build-nuwa-bootservices.py",
+  # Source libpthread (adapted to 8796 by patches/libpthread) and the mockfs fixture:
+  # CONFIG_XNU_SOURCE_MOCKFS makes vfs_conf.o reference mockfs, and the build script only
+  # force-loads the fixture when MOCKFS_MODE=1, which requires SOURCE_PTHREAD.
+  "build-libpthread-kernel.py",
+  "build-mockfs-fixture.py",
+  "component:ShengUfs",
+  "component:VirtioMmioBlock",
+  "component:RamBlock",
+  "build-storage-bindings.py",
+  "build-verified-root.py",
+  "build-storage-late.py",
+  # The drivers' class registration leaves __mod_init_func and runs from our probe,
+  # as the official boards do (postModLoad otherwise panics before the kexts are up).
+  # Storage (stage 6): ShengUfs is the SM8550 UFS transport; its inherited slots are bound
+  # to the prelinked kext code by build-storage-bindings.py, and VerifiedRoot provides the
+  # (empty) policy table that lets configureVerification return before it needs a key.
   "component:ArmDTPlatform",
   "component:ArmCpu",
   "build-nuwa-pmap-ret-observer.py",
@@ -49,6 +75,9 @@ kernel = "build/xnu/ios-obj/DEVELOPMENT_ARM64_BCM2837/mach.development.bcm2837.u
 # Both come back with the storage / GPU steps (the VFS shim belongs to stage 6).
 # com.apple.iokit.IOAVFamily and com.apple.iokit.IOMobileGraphicsFamily are also dropped for stage 5: they return with the
 # GPU/media step, and dropping them here removes the transitive Libm dependency (whose literal pool still trips the prelink planner).
+# The source libpthread (CONFIG_XNU_SOURCE_PTHREAD) installs pthread_callbacks itself;
+# keeping the donor com.apple.kec.pthread in the closure registers them twice and
+# panics "Re-initialisation of pthread kext callbacks" (bsd/kern/pthread_shims.c).
 roots = [
   "com.apple.AppleFSCompression.AppleFSCompressionTypeZlib",
   "com.apple.driver.AppleARMPlatform",
@@ -58,6 +87,7 @@ roots = [
   "com.apple.driver.AppleIISController",
   "com.apple.driver.AppleM2ScalerCSCDriver",
   "com.apple.driver.AppleMobileFileIntegrity",
+  "com.apple.filesystems.apfs",
   "com.apple.driver.ApplePMGR",
   "com.apple.driver.IODARTFamily",
   "com.apple.iokit.CoreAnalyticsFamily",
@@ -70,8 +100,8 @@ roots = [
   "com.apple.iokit.IOSlowAdaptiveClockingFamily",
   "com.apple.iokit.IOStorageFamily",
   "com.apple.iokit.IOSurface",
+  "com.apple.kec.Libm",
   "com.apple.kec.corecrypto",
-  "com.apple.kec.pthread",
   "com.apple.kext.AppleMatch",
   "com.apple.kext.CoreTrust",
   "com.apple.security.AppleImage4",
@@ -86,6 +116,15 @@ os_volume_uuid = ""
 # Non-Apple boot-chain bring-up software policy: 0 means AMNM=true, not a
 # donor/fuse fact. Relaxes anti-replay token/chained-manifest-hash constraints;
 # does not disable AMFI or claim Apple secure boot. BNCH review still gates boot.
+# iBoot normally publishes these; AppleImage4 panics in mac_policy_initmach without them.
+# Official NX769J record: "the two hashes are fixed values because no signed manifest chain
+# exists on this boot". BNCH is read as a 48-byte buffer.
+[os_overrides."ios-16.7.16-20H392".adt.chosen.bytes]
+"boot-manifest-hash" = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+
+[os_overrides."ios-16.7.16-20H392".adt.chosen.manifest-properties.bytes]
+"BNCH" = "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+
 [os_overrides."ios-16.7.16-20H392".adt.chosen.u32]
 mix-n-match-prevention-status = 0
 
@@ -122,13 +161,16 @@ fetch = ["KernelCache", "DeviceTree", "StaticTrustCache"]
 # Still missing: the [ipsw.sha256] pin of the KernelCache member (kernelcache.release.iphone10b); the OS and
 # Cryptex1,SystemOS member hashes are taken at the userdata stage.
 
+[build]
+data_ramdisk = "/root/nuwa/device/data/restore-ramdisk.raw"
+
 [payload]
 volume = "NUWAESP"
 # 96 MiB vendor_boot partition holds the payload FAT volume as its vendor ramdisk; the prelinked
 # kernel (~53 MiB) plus trust cache and ADT needs 64 MiB, which stays under the partition while the
 # profile default of 192 MiB would not fit. The ramdisk load address stays the stock 0x01000000
 # (see step5-firmware.md stage 3: the ABL relocates the initrd to the Kernel region ~0xB7xxxxxx).
-size_mib = 64
+size_mib = 96
 loader = "firmware"
 title = "UniXNU"
 # R-012 批准 A（2026-10-24）：实机 FDT /memory 9 条 reg 合并后最大连续段跨度 0x240000000（base 0x8c0000000，9216 MiB）。
@@ -147,7 +189,7 @@ tools = true
 # The 20H392 kernel with the nuwa components already covers the padding after the probe
 # caves, so scripts/xnu-panic-screen.c cannot be linked there (run 47279962816:
 # Padding at 0xfffffff0073c9500 is not empty). Keep the screen off until that budget returns.
-panic_screen = false
+panic_screen = true
 entry_probe_reset_delay = 0
 # DarwinBoot's ValidTrustCaches (DarwinBoot.c:371-397) only accepts the trust cache bundle format (u32 Count 1-128
 # + offset table + exact version-2 modules), not the raw StaticTrustCache IM4P. The 20H392 profile pins the raw
@@ -162,6 +204,16 @@ trust_cache_sha256 = ["367e051548f9f0407fa9fe9d40007fa4e7c5ff27c45f5a7a30cedf344
 first_lba = 3110976
 last_lba = 61850618
 lba_bytes = 4096
+# The two windows the iOS 16.7.16 IPSW ships as disk images: the read-only OS volume and the
+# SystemOS cryptex. userdata.build lays them out from first_lba on and records the layout in
+# userdata-root.json; the OS APFS volume UUID of the built image is what [payload.adt]
+# root_match_volume_uuid and the OS profile [root] os_volume_uuid must carry.
+[[userdata.windows]]
+name = "OS"
+component = "OS"
+[[userdata.windows]]
+name = "SystemOS"
+component = "Cryptex1,SystemOS"
 
 [payload.adt]
 # format 2：ADT 由共享生成器从 dts/nuwa.dts + OS profile 身份产出，不再声明 tool。
@@ -184,7 +236,13 @@ ipad_identity = false
 # the generator then writes no /chosen/root-matching. A non-empty placeholder would fail uuid parsing, so it must not
 # be left in place. Bring-up stage 6 needs the OS APFS volume UUID read from the built userdata image, and the same
 # value belongs in the OS profile [root] os_volume_uuid.
-# root_match_volume_uuid = "<OS APFS volume UUID, after build userdata>"
+# Stage 6 first milestone (official fuxi recipe): the IPSW RestoreRamDisk (087-86719-047.dmg, an APFS
+# disk) is the in-memory Data seed; the kernel mounts the volume whose UUID matches this value and
+# rd=md0-ramblock lets bsd_init skip the sealed-root check, so launchd runs from the ramdisk.
+root_match_volume_uuid = "d6cb8035-5328-413d-94d2-e69fdf54e670"
+# Sparse packing (DBRDISK1): the APFS image is mostly holes, so the seed fits the 96 MiB
+# vendor_boot budget instead of 102 MiB.
+packed_data_ramdisk = true
 
 [firmware]
 config = "nuwa"

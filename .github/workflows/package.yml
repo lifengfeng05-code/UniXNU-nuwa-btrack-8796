@@ -150,6 +150,18 @@ jobs:
       # UniXNUDxe, UniXNURamDiskDxe, DarwinBoot and AdvancedLogDxe, at the declared
       # uefi_fd.size and with the Advanced Logger protocol wired. Those were review
       # assertions only, so a firmware regression still produced a green package run.
+      # Stage 6 needs the userdata image the UFS root mounts: it carries the read-only OS volume and
+      # the SystemOS cryptex laid out from [userdata] first_lba, and its OS volume UUID is the value
+      # [payload.adt] root_match_volume_uuid and the profile's [root] os_volume_uuid must carry.
+      # It needs about 16 GiB of free space on the runner, so it runs after the package step.
+      - name: userdata
+        working-directory: device
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          export UNIXNU_BASE_REV="$(git -C ../UniXNU rev-parse HEAD)"
+          ../UniXNU/unixnu build userdata
+          df -h "$GITHUB_WORKSPACE"
       - name: firmware checks
         working-directory: device
         run: python3 scripts/verify-nuwa-firmware.py --uefi ../uefi-nuwa
@@ -187,6 +199,15 @@ jobs:
             UniXNU/out/nuwa/*/*/payload/payload.img
             UniXNU/out/nuwa/*/*/payload/payload.json
             UniXNU/out/nuwa/*/*/kernel/kernel.macho
+      - name: userdata image
+        uses: actions/upload-artifact@v4
+        with:
+          name: userdata-${{ inputs.os }}
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            UniXNU/out/nuwa/*/*/userdata/userdata-root.img
+            UniXNU/out/nuwa/*/*/userdata/userdata-root.json
       - name: logs
         uses: actions/upload-artifact@v4
         with:

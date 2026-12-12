@@ -10,3 +10,6 @@ __pycache__/
 *.dtb
 *.macho
 .env
+
+# The IPSW restore ramdisk seed is Apple-derived and never committed.
+data/
